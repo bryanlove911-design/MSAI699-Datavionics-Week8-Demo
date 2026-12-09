@@ -1,0 +1,12 @@
+{
+ "process_start_to_ready_ms_median": 396,
+ "runs": [
+  407,
+  318,
+  328,
+  418,
+  396
+ ],
+ "in_process_ms_per_narrative_no_explain": 0.0628,
+ "in_process_ms_per_narrative_with_explain": 0.0761
+}

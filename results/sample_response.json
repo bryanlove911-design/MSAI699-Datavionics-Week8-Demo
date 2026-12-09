@@ -1,0 +1,148 @@
+{
+    "request_id": "ba1c6d452adf",
+    "api_version": "1.1",
+    "model_version": "wk4-E5-svm-C0.25",
+    "mode": "assist",
+    "advisory": "Advisory only. Suggests the reported ATA chapter of a maintenance narrative to direct troubleshooting; it does not diagnose a fault, determine airworthiness, or approve return to service. The certificated mechanic remains responsible under 14 CFR Part 43 and must use current manufacturer data.",
+    "limitation": "Reported-system classification, not a root-cause diagnosis.",
+    "results": [
+        {
+            "decision": "SUGGEST",
+            "review_required": false,
+            "suggested_ata_chapter": "53",
+            "top_k": [
+                {
+                    "ata_chapter": "53",
+                    "score": 1.2984
+                },
+                {
+                    "ata_chapter": "OTHER",
+                    "score": -1.1968
+                },
+                {
+                    "ata_chapter": "33",
+                    "score": -1.1986
+                }
+            ],
+            "margin": 2.4952,
+            "refer_reasons": [],
+            "supporting_terms": [
+                {
+                    "term": "fuselage",
+                    "contribution": 0.6125
+                },
+                {
+                    "term": "sta",
+                    "contribution": 0.4851
+                },
+                {
+                    "term": "crack",
+                    "contribution": 0.3323
+                },
+                {
+                    "term": "stringer",
+                    "contribution": 0.3025
+                },
+                {
+                    "term": "at",
+                    "contribution": 0.1344
+                },
+                {
+                    "term": "repaired",
+                    "contribution": 0.113
+                }
+            ],
+            "oov_rate": 0.0
+        },
+        {
+            "decision": "REFER_TO_TECHNICIAN",
+            "review_required": true,
+            "suggested_ata_chapter": "27",
+            "top_k": [
+                {
+                    "ata_chapter": "27",
+                    "score": 0.0301
+                },
+                {
+                    "ata_chapter": "OTHER",
+                    "score": -0.2059
+                },
+                {
+                    "ata_chapter": "57",
+                    "score": -0.6379
+                }
+            ],
+            "margin": 0.236,
+            "refer_reasons": [
+                "low decision margin (0.236 < 0.918)"
+            ],
+            "supporting_terms": [
+                {
+                    "term": "aileron",
+                    "contribution": 0.7297
+                },
+                {
+                    "term": "control",
+                    "contribution": 0.2971
+                },
+                {
+                    "term": "unit",
+                    "contribution": 0.0732
+                },
+                {
+                    "term": "leaking",
+                    "contribution": 0.0446
+                },
+                {
+                    "term": "outboard",
+                    "contribution": 0.021
+                },
+                {
+                    "term": "replaced",
+                    "contribution": 0.0137
+                }
+            ],
+            "oov_rate": 0.0
+        },
+        {
+            "decision": "SUGGEST",
+            "review_required": false,
+            "suggested_ata_chapter": "OTHER",
+            "top_k": [
+                {
+                    "ata_chapter": "OTHER",
+                    "score": 0.5775
+                },
+                {
+                    "ata_chapter": "25",
+                    "score": -0.7414
+                },
+                {
+                    "ata_chapter": "53",
+                    "score": -0.9377
+                }
+            ],
+            "margin": 1.3189,
+            "refer_reasons": [],
+            "supporting_terms": [
+                {
+                    "term": "odor",
+                    "contribution": 0.6243
+                },
+                {
+                    "term": "reported",
+                    "contribution": 0.2288
+                },
+                {
+                    "term": "in",
+                    "contribution": 0.1237
+                },
+                {
+                    "term": "cabin",
+                    "contribution": 0.0274
+                }
+            ],
+            "oov_rate": 0.0
+        }
+    ]
+}

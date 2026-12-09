@@ -1,0 +1,60 @@
+{
+  "predictions_recorded": 1574,
+  "with_reviewed_reference": 1574,
+  "without_reference": 0,
+  "model_versions": {
+    "wk4-E5-svm-C0.25": 1574
+  },
+  "agreement_all": 0.9409,
+  "share_suggested": 0.7808,
+  "agreement_when_suggested": 0.9862,
+  "errors_total": 93,
+  "errors_referred": 76,
+  "by_reviewed_chapter": {
+    "25": {
+      "n": 32,
+      "agreement": 0.7188,
+      "referral_rate": 0.5312
+    },
+    "27": {
+      "n": 15,
+      "agreement": 0.5333,
+      "referral_rate": 0.6667
+    },
+    "32": {
+      "n": 28,
+      "agreement": 0.9643,
+      "referral_rate": 0.3571
+    },
+    "33": {
+      "n": 100,
+      "agreement": 0.97,
+      "referral_rate": 0.15
+    },
+    "52": {
+      "n": 93,
+      "agreement": 0.7634,
+      "referral_rate": 0.4839
+    },
+    "53": {
+      "n": 866,
+      "agreement": 0.9723,
+      "referral_rate": 0.1178
+    },
+    "55": {
+      "n": 56,
+      "agreement": 0.9464,
+      "referral_rate": 0.375
+    },
+    "57": {
+      "n": 198,
+      "agreement": 0.9798,
+      "referral_rate": 0.3131
+    },
+    "OTHER": {
+      "n": 186,
+      "agreement": 0.8925,
+      "referral_rate": 0.3387
+    }
+  }
+}

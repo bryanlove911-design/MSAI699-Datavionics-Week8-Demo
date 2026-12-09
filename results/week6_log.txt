@@ -1,0 +1,21 @@
+development 747 reports 2469 (2023-2024), test 747 reports 1574 (2025), labels ['25', '27', '32', '33', '52', '53', '55', '57', 'OTHER']
+[CV] random_stratified_5fold    A 0.8111  B 0.8519  B acc 0.9186  B better in 5/5 folds
+[CV] tail_grouped_5fold         A 0.7562  B 0.8380  B acc 0.9089  B better in 5/5 folds
+[CV] leave_one_operator_out     A 0.6572  B 0.8138  B acc 0.8955  B better in 6/6 folds
+[CV] time_2023_to_2024          A 0.6077  B 0.7698  B acc 0.8651  B better in 1/1 folds
+[A/B 2025] A acc 0.9028 B acc 0.9409 McNemar p 4.45e-10
+[errors] taxonomy: {"other system confusion": {"errors": 13, "escaped": 1, "repeated_job": 0}, "general or catch-all recorded code": {"errors": 17, "escaped": 9, "repeated_job": 9}, "adjacent airframe chapter boundary": {"errors": 38, "escaped": 7, "repeated_job": 2}, "OTHER-class confusion": {"errors": 23, "escaped": 0, "repeated_job": 3}, "short, low-information narrative": {"errors": 2, "escaped": 0, "repeated_job": 0}}
+[rule R0] dev cov 0.714 acc 0.9688 esc 55 | 2025 cov 0.781 acc 0.9862 esc 17  Week 5 rule: margin threshold from 2023-only model, 95% target
+[rule R1] dev cov 0.870 acc 0.9502 esc 107 | 2025 cov 0.888 acc 0.9764 esc 33  OOF margin threshold, 95% target
+[rule R2] dev cov 0.712 acc 0.9704 esc 52 | 2025 cov 0.779 acc 0.9861 esc 17  OOF margin threshold, 97% target
+[rule R3] dev cov 0.672 acc 0.9735 esc 44 | 2025 cov 0.749 acc 0.9881 esc 14  R2 + boundary-pair rule (adjacent airframe chapters)
+[rule] chosen on development data: R3
+[robust] lowercase                  changed 0.000% acc 0.9409
+[robust] manual_reference_removed   changed 0.318% acc 0.9403
+[robust] typos_10pct                changed 1.652% acc 0.9327
+[robust] drop_20pct_words           changed 4.320% acc 0.9225
+[robust] first_sentence_only        changed 3.431% acc 0.9352
+2026/11/24 12:35:09 INFO mlflow.store.db.utils: Creating initial MLflow database tables...
+2026/11/24 12:35:09 INFO mlflow.store.db.utils: Updating database tables
+2026/11/24 12:35:10 INFO mlflow.tracking.fluent: Experiment with name 'datavionics-week6' does not exist. Creating a new experiment.
+done in 31.3s -> results/week6

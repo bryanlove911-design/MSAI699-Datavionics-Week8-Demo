@@ -1,0 +1,94 @@
+{
+  "index": "Boeing 747 development reports 2023-2024",
+  "index_size": 2469,
+  "queries": 1574,
+  "representation": "service TF-IDF (unigrams, sublinear tf, l2), cosine similarity",
+  "k": 5,
+  "retrieval": {
+    "hit@1": 0.8672172808132147,
+    "hit@5": 0.9669631512071156,
+    "precision@5": 0.8326556543837357,
+    "mrr@5": 0.9059402795425667,
+    "knn_vote_accuracy": 0.897712833545108
+  },
+  "random_baseline": {
+    "hit@1": 0.28716645489199494,
+    "hit@5": 0.7033036848792884,
+    "precision@5": 0.2886912325285896,
+    "mrr@5": 0.4415819567979669,
+    "knn_vote_accuracy": 0.4059720457433291
+  },
+  "cross_fleet_index": {
+    "size": 19807,
+    "hit@1": 0.863405336721728,
+    "hit@5": 0.9701397712833545,
+    "precision@5": 0.8386277001270648,
+    "mrr@5": 0.905580262600593,
+    "knn_vote_accuracy": 0.8900889453621347
+  },
+  "near_duplicates": {
+    "queries_with_top1_similarity_ge_0.9": 0.008259212198221092,
+    "metrics_without_neighbours_ge_0.9": {
+      "hit@1": 0.8672172808132147,
+      "hit@5": 0.9669631512071156,
+      "precision@5": 0.8325285895806861,
+      "mrr@5": 0.9062579415501906,
+      "knn_vote_accuracy": 0.8970775095298602
+    }
+  },
+  "by_classifier_decision": {
+    "SUGGEST": {
+      "n": 1179,
+      "hit@5": 0.9923664122137404,
+      "precision@5": 0.9167090754877014
+    },
+    "REFER_TO_TECHNICIAN": {
+      "n": 395,
+      "hit@5": 0.8911392405063291,
+      "precision@5": 0.5817721518987342
+    }
+  },
+  "personalization": {
+    "queries_whose_aircraft_appears_in_index": 0.9898348157560356,
+    "top5_share_same_aircraft": 0.016645489199491742,
+    "top5_share_same_operator": 0.6576874205844981,
+    "queries_with_same_aircraft_same_chapter_case_in_top5": 0.052096569250317665
+  },
+  "example": {
+    "query": "NOSE CARGO DOOR BIRD STRIKE DAMAGE REPETITION INSPECTION FINDING STA 180 BTN STR 31AR AND STA 34R. DOUBLER FOUND TOOL MARK. FRAME TOOL MARK AREA REPAIRED AS PER",
+    "recorded": "52",
+    "classifier": "53",
+    "neighbours": [
+      {
+        "similarity": 0.347,
+        "chapter": "55",
+        "year": 2024,
+        "text": "LWR RUDDER LWR WEB AFT FOUND CHAFING MARK. WEB CHAFING MARK AREA REPAIRED AS PER RI NO: RI-55-40-17002 REV.B. NO FURTHER"
+      },
+      {
+        "similarity": 0.333,
+        "chapter": "OTHER",
+        "year": 2024,
+        "text": "#2 ENG L/H CORE COWL #2 FRAME (COUNT FROM FWD) FOUND CHAFING MARK.(<P>#2 FRAME CHAFING MARK AREA REPAIRED AS PER SRM 54-"
+      },
+      {
+        "similarity": 0.313,
+        "chapter": "57",
+        "year": 2023,
+        "text": "LHW WING TIP I/B UPPER AFT EDGE STRAP FOUND BURN MARK(<P>BURN MARK AREA REPAIRED AS PER RI NO: RI-57-30-16423 REV A</P>)"
+      },
+      {
+        "similarity": 0.301,
+        "chapter": "55",
+        "year": 2023,
+        "text": "EMP VERT FIN L/E FAIRING 321B FOUND DENT MARK(<P>DENT MARK AREA REPAIRED AS PER RI NO : RI-55-30-16231 REV A</P>)"
+      },
+      {
+        "similarity": 0.285,
+        "chapter": "55",
+        "year": 2024,
+        "text": "EMP - VERT FIN R/H SURFACE MOST UPPER AREA FWD FIXED PANEL FOUND DENT MARK(<P>DENT AREA REPAIRED AS PER RI-55-00-16750 R"
+      }
+    ]
+  }
+}

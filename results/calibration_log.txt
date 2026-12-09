@@ -1,0 +1,54 @@
+export check: {'predictions_identical': True, 'raw_text_path_identical': True, 'max_abs_score_diff': 2.220446049250313e-15, 'n': 1574}
+threshold 0.9181 | 2024 validation coverage 0.613 accepted acc 0.9501
+{
+ "test_2025_b747": {
+  "n": 1574,
+  "coverage": 0.7808132147395171,
+  "referred": 345,
+  "accuracy_all": 0.9409148665819568,
+  "accuracy_accepted": 0.9861676159479251,
+  "accuracy_referred": 0.7797101449275362,
+  "errors_caught_by_referral": 76,
+  "errors_total": 93,
+  "by_group": {
+   "747-400": {
+    "n": 894,
+    "referral_rate": 0.2639821029082774,
+    "accuracy_accepted": 0.9878419452887538
+   },
+   "747-8": {
+    "n": 680,
+    "referral_rate": 0.16029411764705884,
+    "accuracy_accepted": 0.9842381786339754
+   }
+  }
+ },
+ "external_2025": {
+  "A320": {
+   "n": 3169,
+   "coverage": 0.7860523824550332,
+   "referred": 678,
+   "accuracy_all": 0.9176396339539287,
+   "accuracy_accepted": 0.9731031714171016,
+   "accuracy_referred": 0.7138643067846607,
+   "errors_caught_by_referral": 194,
+   "errors_total": 261
+  },
+  "B767": {
+   "n": 3707,
+   "coverage": 0.7823037496628001,
+   "referred": 807,
+   "accuracy_all": 0.9349878608038845,
+   "accuracy_accepted": 0.9817241379310345,
+   "accuracy_referred": 0.7670384138785625,
+   "errors_caught_by_referral": 188,
+   "errors_total": 241
+  }
+ },
+ "drift_oov": {
+  "oov_2024_val_vs_2023_vocab": 0.04620632911882795,
+  "oov_2025_747": 0.044167597775081634,
+  "oov_2025_A320": 0.03117903575575909,
+  "oov_2025_B767": 0.028770485486909435
+ }
+}

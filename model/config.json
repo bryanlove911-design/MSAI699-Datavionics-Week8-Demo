@@ -1,0 +1,29 @@
+{
+  "model_name": "datavionics-sdr-ata-classifier",
+  "model_version": "wk4-E5-svm-C0.25",
+  "artifact_sha256": "983c360bbbbe87097c2df57aa4c0ff169c82bae6cbdc0b1886464a9d42c0835a",
+  "labels": [
+    "25",
+    "27",
+    "32",
+    "33",
+    "52",
+    "53",
+    "55",
+    "57",
+    "OTHER"
+  ],
+  "refer_threshold_margin": 0.9260580877292308,
+  "threshold_policy": "chosen on development data only: margin threshold at 97% accepted accuracy on tail-grouped out-of-fold 2023-2024 margins, plus extra referral when the top two chapters are adjacent airframe chapters (27, 52, 53, 55, 57) and the margin is below boundary_margin; unknown-word guard refers narratives with >= 50% unknown words",
+  "training_data": "FAA SDR 2023-2024: Boeing 747 (2,469) + Boeing 767/Airbus A320 (17,338)",
+  "boundary_margin": 1.076,
+  "boundary_classes": [
+    "27",
+    "52",
+    "53",
+    "55",
+    "57"
+  ],
+  "max_oov_rate": 0.5,
+  "refer_policy_version": "week6-R3"
+}

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Datavionics Technician Console (demo)</title>
+<style>
+@font-face{font-family:'Inter';src:url(/demo/fonts/inter.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:'Space Grotesk';src:url(/demo/fonts/sg.woff2) format('woff2');font-weight:300 700}
+:root{--ink:#14213D;--paper:#F7F6F2;--paper2:#ECEFF4;--blue:#257DE0;--blue-ink:#1B5FB0;--orange:#F47230;--orange-ink:#B4501A;--soft:#4A5568;--line:#D5DAE3}
+*{box-sizing:border-box}
+header,main,footer{zoom:1.1}
+body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--paper2);color:var(--ink);font-size:17px}
+header{background:var(--ink);color:var(--paper);padding:18px 32px;display:flex;align-items:center;justify-content:space-between}
+header h1{font-family:'Space Grotesk',Arial,sans-serif;font-size:26px;margin:0;font-weight:700}
+header .meta{font-size:14px;color:#C9D3E3;text-align:right;line-height:1.5}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;background:#24365F;margin-left:6px}
+main{display:grid;grid-template-columns:600px 1fr;gap:24px;padding:24px 32px}
+.panel{background:#fff;border-radius:14px;padding:22px 24px;box-shadow:0 1px 2px rgba(20,33,61,.06)}
+h2{font-family:'Space Grotesk',Arial,sans-serif;font-size:20px;margin:0 0 14px}
+label{font-size:14px;font-weight:600;color:var(--soft);display:block;margin:12px 0 6px}
+select,textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink)}
+textarea{height:190px;resize:none;font-family:'Inter',Arial,sans-serif;font-size:16px;line-height:1.45}
+.samples{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.samples button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 12px;cursor:pointer;color:var(--ink)}
+.go{margin-top:16px;width:100%;font:inherit;font-weight:600;font-size:18px;background:var(--blue);color:#fff;border:0;border-radius:10px;padding:13px;cursor:pointer}
+.note{font-size:13px;color:var(--soft);margin-top:14px;line-height:1.45}
+.empty{color:var(--soft);font-size:16px;padding:40px 0;text-align:center}
+.decision{display:flex;align-items:center;gap:18px;margin-bottom:16px}
+.badge{font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;font-size:18px;padding:8px 16px;border-radius:10px;color:#fff}
+.badge.s{background:var(--blue)} .badge.r{background:var(--orange-ink)}
+.chap{font-family:'Space Grotesk',Arial,sans-serif;font-size:40px;font-weight:700}
+.chap small{font-size:16px;color:var(--soft);font-weight:500;display:block}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.bar{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:15px}
+.bar .lab{width:120px} .bar .track{flex:1;height:14px;background:var(--paper2);border-radius:7px;overflow:hidden}
+.bar .fill{height:100%;background:var(--blue);border-radius:7px} .bar .fill.n{background:#9AA5B1}
+.bar .val{width:60px;text-align:right;color:var(--soft);font-variant-numeric:tabular-nums}
+.reasons{background:#FDF0E8;border-left:5px solid var(--orange);border-radius:8px;padding:10px 14px;font-size:15px;margin-top:10px}
+.reasons.ok{background:#EAF2FC;border-left-color:var(--blue)}
+.terms span{display:inline-block;background:var(--paper2);border-radius:6px;padding:4px 9px;margin:3px 4px 3px 0;font-size:14px}
+.terms b{color:var(--blue-ink)}
+.sec{margin-top:18px} .sec h3{font-size:15px;margin:0 0 8px;color:var(--soft);text-transform:uppercase;letter-spacing:.06em}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--soft);font-weight:600;border-bottom:2px solid var(--ink);padding:6px 8px}
+td{border-bottom:1px solid var(--line);padding:7px 8px;vertical-align:top}
+td.c{font-weight:700;font-family:'Space Grotesk',Arial,sans-serif;font-size:16px;white-space:nowrap}
+tr.match td.c{color:var(--blue-ink)}
+.review{display:flex;gap:10px;align-items:center;margin-top:18px;background:var(--paper);border-radius:10px;padding:12px 14px}
+.review select{width:130px}
+.review b,.review span,.review button{white-space:nowrap}
+.review button{font:inherit;font-weight:600;background:var(--ink);color:#fff;border:0;border-radius:8px;padding:9px 16px;cursor:pointer}
+.ok{color:#1B7F4B;font-weight:600}
+footer{padding:0 32px 20px;font-size:13px;color:var(--soft)}
+/* demo captions and title cards (used only while recording) */
+#cap{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);max-width:1500px;background:rgba(20,33,61,.94);color:#F7F6F2;font-size:24px;line-height:1.4;padding:16px 28px;border-radius:14px;opacity:0;transition:opacity .35s;z-index:20;text-align:center}
+#cap.on{opacity:1}
+#card{position:fixed;inset:0;background:var(--ink);color:var(--paper);display:none;flex-direction:column;justify-content:center;padding:0 160px;z-index:30}
+#card.on{display:flex}
+#card .eb{font-size:22px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#7FB2F0;margin-bottom:24px}
+#card h1{font-family:'Space Grotesk',Arial,sans-serif;font-size:72px;line-height:1.08;margin:0 0 28px}
+#card p{font-size:30px;line-height:1.4;color:#C9D3E3;margin:0 0 12px;max-width:1500px}
+#card pre{font-family:'Courier New',monospace;font-size:24px;background:#0E1830;color:#D8E6F7;border-radius:12px;padding:24px 28px;line-height:1.45;margin:0 0 16px;max-width:1500px;white-space:pre-wrap}
+.pulse{outline:4px solid #F47230;outline-offset:3px;transition:outline .2s}
+.hl{background:#FFF3B0;border-radius:4px}
+</style></head>
+<body>
+<header><h1>Datavionics Technician Console</h1>
+<div class="meta" id="meta">Advisory knowledge kiosk · connecting…</div></header>
+<main>
+<section class="panel">
+<h2>Maintenance write-up</h2>
+<label for="fam">Aircraft family</label>
+<select id="fam"><option>B747</option><option>B767</option><option>A320</option><option>B737</option></select>
+<label for="txt">Discrepancy and corrective action (free text)</label>
+<textarea id="txt" placeholder="Type or paste the write-up…"></textarea>
+<label>Real 2025 FAA SDR examples (not used in training)</label>
+<div class="samples">
+<button data-s="tire">Tire burst</button><button data-s="flaps">Flap drive</button>
+<button data-s="spoiler">Spoiler damage</button><button data-s="door">Nose cargo door</button>
+</div>
+<button class="go" id="go">Classify write-up</button>
+<p class="note">Advisory only. Suggests the reported ATA chapter to direct troubleshooting; it does not diagnose a fault or approve return to service. The certificated mechanic remains responsible under 14 CFR Part 43.</p>
+</section>
+<section class="panel" id="out"><div class="empty">Results appear here: suggested chapter, evidence words, referral decision, and similar past cases.</div></section>
+</main>
+<footer id="foot"></footer>
+<div id="cap"></div>
+<div id="card"></div>
+<script>
+const KEY='demo-key';
+const S={
+ tire:"TIRE #9 BLEW ON TAKE OFF. R/R #9 TIRE AND #10 TIRE/WHEEL ASSY. ALSO, PERFORMED CHAPTER 5 CONDITIONAL INSP 05-51-34-202-001. NO FURTHER DEFECTS NOTED.",
+ flaps:"FLAPS DRIVE CAUTION MSG. REMOVE & REPLACE #4 PDU FEEDBACK SWITCH ASSY PER AMM 27-88-01. REMOVED AND REPLACED #4L PDU PER AMM 27-81-03. OPS CHECK GOOD. NO MESSAGES OR FAULTS NOTED.",
+ spoiler:"DURING LOADING, FOUND #5 SPOILER DAMAGED/PARTIALLY MISSING. R/R LEFT WING SPOILER #5 IAW B747 AMM 27-62-01/401. OPS CHECKED GOOD. NO DEFECTS NOTED.",
+ door:"NOSE CARGO DOOR BIRD STRIKE DAMAGE REPETITION INSPECTION FINDING STA 180 BTN STR 31AR AND STA 34R. DOUBLER FOUND TOOL MARK. FRAME TOOL MARK AREA REPAIRED AS PER RI-52-30-17671 REV A. NO FURTHER DEFECTS NOTED."};
+const lab=c=>c==='OTHER'?'OTHER':'ATA '+c;
+const NAMES={"25":"Equipment / furnishings","27":"Flight controls","32":"Landing gear","33":"Lights","52":"Doors","53":"Fuselage","55":"Stabilizers","57":"Wings","OTHER":"Other chapters"};
+const $=id=>document.getElementById(id);
+let last=null;
+document.querySelectorAll('.samples button').forEach(b=>b.onclick=()=>{$('txt').value=S[b.dataset.s];});
+async function health(){try{const h=await (await fetch('/health')).json();
+ $('meta').innerHTML=`Model <b>${h.model_version}</b> · API ${h.api_version} · policy ${h.refer_policy}<br>Mode <span class="pill">${h.mode}</span><span class="pill">artifact ${h.artifact_sha256}</span>`;
+ $('foot').textContent=`Service health: ${h.status} · ${h.labels.length} classes (${h.labels.join(', ')}) · runs on site; narratives are not stored in logs.`;}catch(e){$('meta').textContent='service unavailable: continue the standard manual workflow';}}
+health();
+async function classify(){
+ const t=$('txt').value.trim(); if(!t) return;
+ const hdr={'Content-Type':'application/json','X-API-Key':KEY};
+ const t0=performance.now();
+ const r=await (await fetch('/v1/classify',{method:'POST',headers:hdr,body:JSON.stringify({narratives:[t],aircraft_family:$('fam').value,explain:true})})).json();
+ const ms=Math.round(performance.now()-t0);
+ const sim=await (await fetch('/demo/similar',{method:'POST',headers:hdr,body:JSON.stringify({narrative:t,k:5})})).json();
+ last=r; render(r,sim,ms);
+}
+$('go').onclick=classify;
+function render(r,sim,ms){
+ const x=r.results[0], ref=x.decision==='REFER_TO_TECHNICIAN';
+ const max=Math.max(...x.top_k.map(k=>Math.max(k.score,0)),0.01), min=Math.min(...x.top_k.map(k=>k.score));
+ const span=(max-Math.min(min,0))||1;
+ const bars=x.top_k.map((k,i)=>`<div class="bar"><span class="lab">${lab(k.ata_chapter)}</span><div class="track"><div class="fill ${i?'n':''}" style="width:${Math.max(4,((k.score-Math.min(min,0))/span)*100)}%"></div></div><span class="val">${k.score.toFixed(2)}</span></div>`).join('');
+ const reasons=ref?`<div class="reasons"><b>Referred to technician:</b><br>${x.refer_reasons.map(s=>'• '+s).join('<br>')}</div>`
+   :`<div class="reasons ok"><b>Suggestion</b> (margin ${x.margin.toFixed(2)} above the referral threshold). Review is still required.</div>`;
+ const terms=x.supporting_terms.map(t=>`<span>${t.term} <b>+${t.contribution.toFixed(2)}</b></span>`).join('')||'<span>none</span>';
+ const rows=sim.cases.map(c=>`<tr class="${c.reported_ata_chapter===x.suggested_ata_chapter?'match':''}"><td class="c">${lab(c.reported_ata_chapter)}</td><td>${c.similarity.toFixed(2)}</td><td>${c.year}</td><td>${c.narrative}</td></tr>`).join('');
+ const opts=Object.keys(NAMES).map(k=>`<option ${k===x.suggested_ata_chapter?'selected':''} value="${k}">${lab(k)}</option>`).join('');
+ $('out').innerHTML=`
+ <div class="decision"><span class="badge ${ref?'r':'s'}">${ref?'REFER TO TECHNICIAN':'SUGGEST'}</span>
+ <div class="chap">${lab(x.suggested_ata_chapter)}<small>${NAMES[x.suggested_ata_chapter]} · ${ms} ms · request ${r.request_id}</small></div></div>
+ <div class="grid2"><div><h3 style="font-size:15px;margin:0 0 6px;color:var(--soft);text-transform:uppercase;letter-spacing:.06em">Top 3 chapters (decision score)</h3>${bars}</div>
+ <div><h3 style="font-size:15px;margin:0 0 6px;color:var(--soft);text-transform:uppercase;letter-spacing:.06em">Evidence words</h3><div class="terms">${terms}</div></div></div>
+ ${reasons}
+ <div class="sec"><h3>Similar past cases (${sim.index_size.toLocaleString()} B747 reports, 2023–24)</h3>
+ <table><tr><th>Reported</th><th>Similarity</th><th>Year</th><th>Past write-up</th></tr>${rows}</table></div>
+ <div class="review"><b>Technician review:</b><span>recorded chapter</span><select id="rev">${opts}</select><button id="save">Record decision</button><span id="saved"></span></div>`;
+ $('save').onclick=async()=>{const v=$('rev').value;
+  const f=await (await fetch('/v1/feedback',{method:'POST',headers:{'Content-Type':'application/json','X-API-Key':KEY},body:JSON.stringify({request_id:last.request_id,index:0,reviewed_ata_chapter:v})})).json();
+  $('saved').innerHTML=`<span class="ok">✓ ${f.status}: ${lab(v)}</span>`;};
+}
+// recording helpers
+window.caption=t=>{const c=$('cap'); if(!t){c.classList.remove('on');return;} c.innerHTML=t; c.classList.add('on');};
+window.card=h=>{const c=$('card'); if(!h){c.classList.remove('on');return;} c.innerHTML=h; c.classList.add('on');};
+</script></body></html>

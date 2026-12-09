@@ -1,0 +1,53 @@
+{
+  "model": "datavionics-sdr-ata-classifier",
+  "version": "wk4-E5-svm-C0.25",
+  "intended_use": "Advisory triage of free-text maintenance discrepancy narratives to a reported two-digit JASC/ATA chapter, to direct a certificated technician to the right system and manual chapter.",
+  "not_for": [
+    "fault diagnosis or root-cause determination",
+    "airworthiness or return-to-service decisions",
+    "autonomous maintenance actions",
+    "aircraft types/chapters outside the nine trained classes without revalidation"
+  ],
+  "labels": [
+    "25",
+    "27",
+    "32",
+    "33",
+    "52",
+    "53",
+    "55",
+    "57",
+    "OTHER"
+  ],
+  "training_data": "FAA Service Difficulty Reports 2023-2024: Boeing 747 (2,469 after cleaning) + Boeing 767/Airbus A320 (17,338). Labels are operator-reported JASC codes, not verified faults.",
+  "performance_2025_b747": {
+    "accuracy": 0.9409,
+    "macro_f1": 0.8614
+  },
+  "refer_policy": {
+    "version": "week6-R3",
+    "chosen_on": "development data only (tail-grouped out-of-fold 2023-2024 margins)",
+    "2025_b747": {
+      "coverage": 0.749,
+      "accuracy_of_suggestions": 0.9881,
+      "errors_not_referred": 14
+    }
+  },
+  "known_limits": [
+    "ATA 27 (flight controls) recall 8 of 15 in 2025",
+    "Held-out operators vary widely (macro-F1 0.640 to 0.873)",
+    "Most missed errors involve general recorded codes or adjacent airframe chapters",
+    "English narratives only; vocabulary fixed at training time"
+  ],
+  "human_oversight": "Every output is a suggestion and carries review_required=true; REFER_TO_TECHNICIAN marks low-confidence or out-of-scope reports for additional escalation. Nothing is acted on automatically.",
+  "deployment_modes": {
+    "shadow": "default; predictions recorded, not shown, compared with reviewed categories",
+    "assist": "advisory suggestions shown after documented approval"
+  },
+  "validation": {
+    "tail_grouped_macro_f1": 0.838,
+    "leave_one_operator_out_macro_f1": 0.814,
+    "time_2023_to_2024_macro_f1": 0.77,
+    "random_5fold_macro_f1": 0.852
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "note": "Strict = held-out operator excluded from Boeing 747 AND Boeing 767/A320 training data.",
+  "auxiliary_with_unknown_operator": 321,
+  "folds": [
+    {
+      "held_out": "IPXA",
+      "n_747": 769,
+      "auxiliary_removed": 878,
+      "lenient_macro_f1": 0.8457362626699053,
+      "strict_macro_f1": 0.8462901012865717,
+      "baseline_macro_f1": 0.7048485232646629,
+      "strict_accuracy": 0.9219765929778934
+    },
+    {
+      "held_out": "KCSA",
+      "n_747": 363,
+      "auxiliary_removed": 0,
+      "lenient_macro_f1": 0.6559268053508901,
+      "strict_macro_f1": 0.6559268053508901,
+      "baseline_macro_f1": 0.560500874746418,
+      "strict_accuracy": 0.8650137741046832
+    },
+    {
+      "held_out": "P5CA",
+      "n_747": 107,
+      "auxiliary_removed": 18,
+      "lenient_macro_f1": 0.6399633149633149,
+      "strict_macro_f1": 0.6399633149633149,
+      "baseline_macro_f1": 0.6312290862290862,
+      "strict_accuracy": 0.8878504672897196
+    },
+    {
+      "held_out": "SMALL/UNKNOWN",
+      "n_747": 32,
+      "auxiliary_removed": 323,
+      "lenient_macro_f1": 0.8,
+      "strict_macro_f1": 0.8,
+      "baseline_macro_f1": 0.7495332624364882,
+      "strict_accuracy": 0.9375
+    },
+    {
+      "held_out": "U2RA",
+      "n_747": 95,
+      "auxiliary_removed": 0,
+      "lenient_macro_f1": 0.8731505683668817,
+      "strict_macro_f1": 0.8731505683668817,
+      "baseline_macro_f1": 0.6766066098743937,
+      "strict_accuracy": 0.8842105263157894
+    },
+    {
+      "held_out": "UIEA",
+      "n_747": 1103,
+      "auxiliary_removed": 911,
+      "lenient_macro_f1": 0.7303851895267434,
+      "strict_macro_f1": 0.7319257490064595,
+      "baseline_macro_f1": 0.5859320017169256,
+      "strict_accuracy": 0.8803263825929284
+    }
+  ],
+  "pooled_lenient_macro_f1": 0.8137689120435541,
+  "pooled_strict_macro_f1": 0.8136141156470146,
+  "pooled_baseline_macro_f1": 0.6572323519333713,
+  "pooled_strict_accuracy": 0.8922640745240988,
+  "strict_better_than_baseline_folds": 6,
+  "paired_strict_vs_baseline": {
+    "both_correct": 1930,
+    "A_only_correct": 48,
+    "B_only_correct": 273,
+    "both_wrong": 218,
+    "exact_mcnemar_p": 2.3141560519623555e-39
+  }
+}

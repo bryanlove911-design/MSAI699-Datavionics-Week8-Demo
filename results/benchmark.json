@@ -1,0 +1,98 @@
+[
+  {
+    "concurrency": 1,
+    "batch": 1,
+    "requests": 300,
+    "errors": 0,
+    "p50_ms": 2.57,
+    "p95_ms": 3.23,
+    "p99_ms": 3.57,
+    "requests_per_s": 375.7,
+    "narratives_per_s": 375.7,
+    "setup": "1 worker, 2 vCPU, assist mode"
+  },
+  {
+    "concurrency": 8,
+    "batch": 1,
+    "requests": 1000,
+    "errors": 0,
+    "p50_ms": 15.6,
+    "p95_ms": 23.78,
+    "p99_ms": 27.04,
+    "requests_per_s": 501.9,
+    "narratives_per_s": 501.9,
+    "setup": "1 worker, 2 vCPU, assist mode"
+  },
+  {
+    "concurrency": 32,
+    "batch": 1,
+    "requests": 2000,
+    "errors": 0,
+    "p50_ms": 61.98,
+    "p95_ms": 162.4,
+    "p99_ms": 236.52,
+    "requests_per_s": 457.3,
+    "narratives_per_s": 457.3,
+    "setup": "1 worker, 2 vCPU, assist mode"
+  },
+  {
+    "concurrency": 8,
+    "batch": 50,
+    "requests": 200,
+    "errors": 0,
+    "p50_ms": 124.16,
+    "p95_ms": 170.06,
+    "p99_ms": 187.82,
+    "requests_per_s": 64.4,
+    "narratives_per_s": 3220.8,
+    "setup": "1 worker, 2 vCPU, assist mode"
+  },
+  {
+    "concurrency": 1,
+    "batch": 1,
+    "requests": 300,
+    "errors": 0,
+    "p50_ms": 44.0,
+    "p95_ms": 47.89,
+    "p99_ms": 48.08,
+    "requests_per_s": 22.6,
+    "narratives_per_s": 22.6,
+    "setup": "2 workers, 2 vCPU, assist mode"
+  },
+  {
+    "concurrency": 8,
+    "batch": 1,
+    "requests": 1000,
+    "errors": 0,
+    "p50_ms": 47.84,
+    "p95_ms": 55.29,
+    "p99_ms": 59.29,
+    "requests_per_s": 164.9,
+    "narratives_per_s": 164.9,
+    "setup": "2 workers, 2 vCPU, assist mode"
+  },
+  {
+    "concurrency": 32,
+    "batch": 1,
+    "requests": 2000,
+    "errors": 0,
+    "p50_ms": 57.03,
+    "p95_ms": 88.28,
+    "p99_ms": 122.73,
+    "requests_per_s": 521.9,
+    "narratives_per_s": 521.9,
+    "setup": "2 workers, 2 vCPU, assist mode"
+  },
+  {
+    "concurrency": 8,
+    "batch": 50,
+    "requests": 200,
+    "errors": 0,
+    "p50_ms": 70.29,
+    "p95_ms": 124.04,
+    "p99_ms": 131.51,
+    "requests_per_s": 101.2,
+    "narratives_per_s": 5057.7,
+    "setup": "2 workers, 2 vCPU, assist mode"
+  }
+]

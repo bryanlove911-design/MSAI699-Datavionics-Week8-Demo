@@ -1,0 +1,11 @@
+-r requirements.txt
+scikit-learn==1.9.1
+scipy==1.18.1
+matplotlib
+shap
+httpx
+pytest
+mlflow
+jupyter
+nbconvert
+ipykernel

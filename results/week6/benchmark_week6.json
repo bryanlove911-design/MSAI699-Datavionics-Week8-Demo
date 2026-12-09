@@ -1,0 +1,50 @@
+[
+  {
+    "concurrency": 1,
+    "batch": 1,
+    "requests": 300,
+    "errors": 0,
+    "p50_ms": 3.41,
+    "p95_ms": 4.6,
+    "p99_ms": 6.17,
+    "requests_per_s": 281.2,
+    "narratives_per_s": 281.2,
+    "setup": "week6 R3 rule, 1 worker, 2 vCPU"
+  },
+  {
+    "concurrency": 8,
+    "batch": 1,
+    "requests": 1000,
+    "errors": 0,
+    "p50_ms": 19.06,
+    "p95_ms": 28.24,
+    "p99_ms": 33.54,
+    "requests_per_s": 413.9,
+    "narratives_per_s": 413.9,
+    "setup": "week6 R3 rule, 1 worker, 2 vCPU"
+  },
+  {
+    "concurrency": 32,
+    "batch": 1,
+    "requests": 2000,
+    "errors": 0,
+    "p50_ms": 77.4,
+    "p95_ms": 196.88,
+    "p99_ms": 292.48,
+    "requests_per_s": 364.1,
+    "narratives_per_s": 364.1,
+    "setup": "week6 R3 rule, 1 worker, 2 vCPU"
+  },
+  {
+    "concurrency": 8,
+    "batch": 50,
+    "requests": 200,
+    "errors": 0,
+    "p50_ms": 163.01,
+    "p95_ms": 234.48,
+    "p99_ms": 288.58,
+    "requests_per_s": 47.8,
+    "narratives_per_s": 2388.5,
+    "setup": "week6 R3 rule, 1 worker, 2 vCPU"
+  }
+]
